@@ -14,10 +14,10 @@ import { InterestAnalysis } from './interest.types';
 import { INTEREST_PROMPT } from './prompts/interest.prompt';
 import { FACTS_PROMPT, MAX_FACTS, MAX_MY_FACTS } from './prompts/facts.prompt';
 import {
+  DIALOG_EXAMPLES,
   MAX_REPLY_MESSAGES,
   MY_ABOUT,
   MY_STYLE,
-  pickExamples,
   STYLE_FORMAT,
 } from './prompts/my-style.prompt';
 import { formatStats } from '../stats/stats.text';
@@ -127,8 +127,8 @@ function replyBudget(fresh: Session['history']): {
   };
 }
 
-function exampleTurns(herLines: string[]): OpenAI.ChatCompletionMessageParam[] {
-  return pickExamples(herLines).flatMap(({ her, me }) => [
+function exampleTurns(): OpenAI.ChatCompletionMessageParam[] {
+  return DIALOG_EXAMPLES.flatMap(({ her, me }) => [
     {
       role: 'user' as const,
       content: `Приклад. Її повідомлення:\n${her.map((t) => `Вона: ${t}`).join('\n')}`,
@@ -356,9 +356,7 @@ export class AiService {
       model: this.model,
       messages: [
         { role: 'system', content: this.buildSystemPrompt(session) },
-        ...(withExamples
-          ? exampleTurns(this.freshLines(session).map((line) => line.text))
-          : []),
+        ...(withExamples ? exampleTurns() : []),
         { role: 'user', content: userPrompt },
       ],
       temperature: 0.8,

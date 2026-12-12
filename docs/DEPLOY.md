@@ -31,6 +31,7 @@ Render's free web service sleeps after 15 minutes without incoming HTTP requests
    - `LLM_API_KEY`: Groq key
    - `MONGO_URL`: the Atlas connection string from step 1
 4. **Apply**. The first build takes a few minutes; then send the bot `/start` in Telegram.
+5. Personal style (optional): the service → **Environment → Secret Files** → add `style.json` with the contents of your local `private/style.json`, then save and redeploy. The repo is public, so this file is never committed.
 
 Every push to `main` triggers a redeploy automatically.
 
